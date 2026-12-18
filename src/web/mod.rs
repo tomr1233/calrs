@@ -1,4 +1,5 @@
 pub mod captcha;
+pub mod expressnext;
 pub mod meeting;
 
 use crate::utils::{convert_event_to_tz, parse_ical_datetime};
@@ -1495,6 +1496,14 @@ pub async fn create_router(pool: SqlitePool, data_dir: PathBuf, secret_key: [u8;
             "/dashboard/group-event-types/{team_id}/{slug}/embed",
             get(group_embed_page),
         )
+        // ExpressNext: favicons and web manifest (expressnext.rs)
+        .route("/favicon.ico", get(expressnext::icon))
+        .route("/favicon-16x16.png", get(expressnext::icon))
+        .route("/favicon-32x32.png", get(expressnext::icon))
+        .route("/apple-touch-icon.png", get(expressnext::icon))
+        .route("/android-chrome-192x192.png", get(expressnext::icon))
+        .route("/android-chrome-512x512.png", get(expressnext::icon))
+        .route("/site.webmanifest", get(expressnext::icon))
         // Serve logo and fonts
         .route("/logo", get(serve_logo))
         .route("/accent.css", get(serve_accent_css))
